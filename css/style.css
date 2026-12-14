@@ -1,3 +1,4 @@
+
 /* ========================================
    GLOBAL STYLES
 ======================================== */
@@ -70,7 +71,7 @@ p {
 }
 
 /* ========================================
-   GENERAL PAGE HEADINGS
+   PAGE HEADINGS
 ======================================== */
 
 .page-heading {
@@ -153,14 +154,25 @@ p {
 }
 
 .btn {
+    width: fit-content;
+    margin: 0 auto;
     display: inline-block;
-    padding: 16px 24px;
-    text-decoration: none;
-    font-size: 13px;
+    padding: 12px 20px;
+    background: #e7b94f;
+    color: #171717;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
     font-weight: bold;
-    letter-spacing: 1px;
+    font-family: inherit;
+    text-decoration: none;
+    cursor: pointer;
     transition: 0.2s;
-    border-radius: 5px;
+}
+
+.btn:hover {
+    background: #ffcf65;
+    transform: translateY(-2px);
 }
 
 .btn-primary {
@@ -176,6 +188,7 @@ p {
 .btn-secondary {
     border: 1px solid #555;
     color: white;
+    background: transparent;
 }
 
 .btn-secondary:hover {
@@ -213,8 +226,6 @@ p {
     transition: transform 0.3s ease;
 }
 
-/* Individual card positioning */
-
 .hero-decoration:nth-child(1) {
     transform: rotate(-10deg) translateY(15px);
 }
@@ -222,8 +233,6 @@ p {
 .hero-decoration:nth-child(2) {
     transform: rotate(8deg) translateY(-15px);
 }
-
-/* Hover effects */
 
 .hero-decoration:hover {
     z-index: 5;
@@ -239,6 +248,7 @@ p {
     filter: blur(80px);
     border-radius: 50%;
 }
+
 /* ========================================
    HOMEPAGE FEATURE CARDS
 ======================================== */
@@ -310,8 +320,6 @@ p {
     width: 100%;
 }
 
-/* SECTION HEADERS */
-
 .sectionHeader {
     font-size: 25px;
     font-weight: bold;
@@ -346,8 +354,6 @@ p {
     font-weight: normal;
 }
 
-/* CATEGORY COLORS */
-
 .smasherHeader {
     border-left-color: #888;
 }
@@ -368,8 +374,6 @@ p {
     border: 1px solid #303038;
     border-radius: 10px;
 }
-
-/* INDIVIDUAL CARDS */
 
 .card {
     width: 255px;
@@ -400,6 +404,7 @@ p {
 /* ========================================
    DECK BUILDER
 ======================================== */
+
 .cardFallback {
     width: 100%;
     height: 100%;
@@ -410,7 +415,6 @@ p {
     font-weight: bold;
     font-size: 16px;
     padding: 8px;
-    box-sizing: border-box;
     background: #e5e5e5;
     color: black;
     overflow-wrap: break-word;
@@ -456,6 +460,17 @@ p {
     margin: 5px;
     width: auto;
     font-size: 15px;
+    color: white;
+}
+
+/* DECK CONTROLS */
+
+#deckControls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
 }
 
 /* DECK CARDS */
@@ -472,6 +487,327 @@ p {
     width: 102px;
     height: 142px;
     border-radius: 6px;
+}
+
+/* ========================================
+   SEARCH AND SORT CONTROLS
+======================================== */
+
+#cardControls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+#cardSearch,
+#cardSort {
+    padding: 13px 16px;
+    background: #1b1b22;
+    color: #f5f5f5;
+    border: 1px solid #303038;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+#cardSearch {
+    width: 300px;
+    max-width: 100%;
+}
+
+#cardSort {
+    cursor: pointer;
+}
+
+#cardSearch:focus,
+#cardSort:focus {
+    border-color: #e7b94f;
+}
+
+#cardSearch::placeholder {
+    color: #777;
+}
+
+#cardSort option {
+    background: #1b1b22;
+    color: white;
+}
+
+/* ========================================
+   RULE UPDATES
+======================================== */
+
+.rule-updates {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 850px;
+    color: #222 !important;
+}
+
+.rule-updates > li {
+    background: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 18px 22px;
+    line-height: 1.6;
+    color: #222 !important;
+}
+
+.rule-updates strong {
+    display: block;
+    font-size: 19px;
+    margin-bottom: 8px;
+    color: #111 !important;
+}
+
+.rule-updates p,
+.rule-updates li,
+.rule-updates span {
+    color: #222 !important;
+}
+
+.rule-updates em {
+    color: #555 !important;
+    font-size: 14px;
+}
+
+.rule-updates ol {
+    margin: 10px 0;
+    padding-left: 25px;
+}
+
+.rule-updates ol li {
+    margin: 5px 0;
+}
+
+/* ========================================
+   DECK STRATEGIES
+======================================== */
+
+.deck-section {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.section-title {
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+.deck-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.deck-card {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    background: #202020;
+    border: 1px solid #444;
+    border-radius: 12px;
+    overflow: hidden;
+    color: white;
+}
+
+.deck-showcase {
+    flex: 0 0 150px;
+    width: 150px;
+}
+
+.deck-showcase img {
+    width: 100%;
+    display: block;
+    border-radius: 10px;
+    object-fit: contain;
+}
+
+.deck-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.deck-details summary {
+    padding: 22px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.deck-details summary::-webkit-details-marker {
+    display: none;
+}
+
+.deck-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.deck-category {
+    color: #e7b94f;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.deck-header h2 {
+    font-size: 25px;
+    margin: 8px 0;
+}
+
+.deck-header p {
+    color: #bbb;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.expand-icon {
+    font-size: 28px;
+    color: #e7b94f;
+    transition: transform 0.3s;
+}
+
+.deck-details[open] .expand-icon {
+    transform: rotate(45deg);
+}
+
+.deck-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.deck-stats span {
+    background: #333;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    color: #ddd;
+}
+
+.view-deck {
+    display: block;
+    margin-top: 20px;
+    color: #e7b94f;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.deck-content {
+    border-top: 1px solid #444;
+    padding: 22px;
+}
+
+.deck-list-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.deck-list-columns h3 {
+    font-size: 16px;
+    border-bottom: 1px solid #555;
+    padding-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.deck-list-columns h3 span {
+    color: #e7b94f;
+    font-size: 13px;
+}
+
+.deck-list-columns ul {
+    padding-left: 20px;
+    line-height: 1.9;
+    color: #ddd;
+}
+
+.deck-description {
+    margin-top: 20px;
+    line-height: 1.6;
+    color: #ccc;
+}
+
+.deck-description h3 {
+    color: white;
+}
+
+.copy-deck {
+    background: #e7b94f;
+    color: #171717;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.copy-deck:hover {
+    background: #f5d078;
+    transform: translateY(-2px);
+}
+
+.deck-copy-text {
+    display: none;
+}
+
+/* RATINGS */
+
+.deck-ratings {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 18px;
+}
+
+.deck-rating {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+.deck-rating > span:first-child {
+    font-size: 13px;
+    color: #aaa;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.rating-stars {
+    display: inline-flex;
+    align-items: center;
+    font-size: 18px;
+    white-space: nowrap;
+}
+
+.full-star {
+    color: #e7b94f;
+}
+
+.empty-star {
+    color: #777777;
+}
+
+.half-star {
+    background: linear-gradient(90deg, #e7b94f 50%, #777 50%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
 }
 
 /* ========================================
@@ -498,7 +834,6 @@ footer p {
 ======================================== */
 
 @media (max-width: 700px) {
-
     #navigation {
         padding: 0 5%;
     }
@@ -572,134 +907,21 @@ footer p {
         justify-content: center;
     }
 }
-#deckControls {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 15px;
-    flex-wrap: wrap;
-}
-.btn {
-    width: fit-content;
-    margin: 0 auto;
-
-    display: inline-block;
-    padding: 12px 20px;
-    background: #e7b94f;
-    color: #171717;
-    border: none;
-    border-radius: 6px;
-    font-size: 14px;
-    font-weight: bold;
-    font-family: inherit;
-    text-decoration: none;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.btn:hover {
-    background: #ffcf65;
-    transform: translateY(-2px);
-}
-
-/* ========================================
-   SEARCH AND SORT CONTROLS
-======================================== */
-
-#cardControls {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 15px;
-    flex-wrap: wrap;
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 20px;
-}
-
-#cardSearch,
-#cardSort {
-    padding: 13px 16px;
-    background: #1b1b22;
-    color: #f5f5f5;
-    border: 1px solid #303038;
-    border-radius: 7px;
-    font-family: inherit;
-    font-size: 14px;
-    outline: none;
-    transition: 0.2s;
-}
-
-#cardSearch {
-    width: 300px;
-    max-width: 100%;
-}
-
-#cardSort {
-    cursor: pointer;
-}
-
-#cardSearch:focus,
-#cardSort:focus {
-    border-color: #e7b94f;
-}
-
-#cardSearch::placeholder {
-    color: #777;
-}
-
-#cardSort option {
-    background: #1b1b22;
-    color: white;
-}
-
-/* Rule Updates */
-
-.rule-updates {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    max-width: 850px;
-    color: #222 !important;
-}
-
-.rule-updates > li {
-    background: #f0f0f0;
-    border: 1px solid #ccc;
-    border-radius: 10px;
-    padding: 18px 22px;
-    line-height: 1.6;
-    color: #222 !important;
-}
-
-.rule-updates strong {
-    display: block;
-    font-size: 19px;
-    margin-bottom: 8px;
-    color: #111 !important;
-}
-
-.rule-updates p,
-.rule-updates li,
-.rule-updates span {
-    color: #222 !important;
-}
-
-.rule-updates em {
-    color: #555 !important;
-    font-size: 14px;
-}
-
-.rule-updates ol {
-    margin: 10px 0;
-    padding-left: 25px;
-}
-
-.rule-updates ol li {
-    margin: 5px 0;
-}
 
 @media (max-width: 600px) {
+    .deck-card {
+        flex-direction: column;
+    }
+
+    .deck-showcase {
+        width: 120px;
+        flex-basis: auto;
+    }
+
+    .deck-list-columns {
+        grid-template-columns: 1fr;
+    }
+
     #cardControls {
         flex-direction: column;
     }
@@ -711,7 +933,6 @@ footer p {
 }
 
 @media (max-width: 400px) {
-
     #navigation {
         flex-direction: column;
         justify-content: center;

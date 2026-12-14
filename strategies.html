@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smashcards | Strategies</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="homepage">
+
+    <nav id="navigation">
+        <div class="nav-logo">SMASHCARDS</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="collection.html">Collection</a>
+            <a href="deckbuilder.html">Deck Builder</a>
+            <a href="news.html">News</a>
+            <a href="learn.html">Learn</a>
+        </div>
+    </nav>
+
+    <main>
+
+        <section class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">STRATEGIES</p>
+
+                <h1>BUILD THE BEST<br>
+                    <span>DECK.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Check out a multitude of elite strategies from some of the top players around the world.
+                </p>
+
+                <p class="hero-description">
+                    Have a deck in mind? Email Levijder@gmail.com and it may get added to this page!
+                </p>
+            </div>
+
+            <div class="filler-cards">
+
+                <div class="hero-decoration">
+                    <div class="card-glow"></div>
+                    <img src="images/Card54.png" alt="Featured Smashcard">
+                </div>
+
+                <div class="hero-decoration">
+                    <div class="card-glow"></div>
+                    <img src="images/Card244.png" alt="Featured Smashcard">
+                </div>
+
+            </div>
+        </section>
+
+       <section class="deck-section">
+    <div class="deck-grid" id="deckGrid"></div>
+	</section>
+	
+	<script src="cardData.js"></script>
+	<script src="decks.js"></script>
+	<script src="js/strategies.js"></script>
+
+    </main>
+
+    <footer>
+        <p>SMASHCARDS © 2026</p>
+        <p>COLLECT. BUILD. SMASH.</p>
+    </footer>
+
+    <script>
+        function copyDeck(button) {
+            const deck = button.closest(".deck-content");
+            const text = deck.querySelector(".deck-copy-text").textContent.trim();
+
+            navigator.clipboard.writeText(text).then(() => {
+                button.textContent = "COPIED!";
+
+                setTimeout(() => {
+                    button.textContent = "COPY DECKLIST";
+                }, 2000);
+
+            }).catch(() => {
+                button.textContent = "COPY FAILED";
+
+                setTimeout(() => {
+                    button.textContent = "COPY DECKLIST";
+                }, 2000);
+            });
+        }
+    </script>
+
+</body>
+</html>
