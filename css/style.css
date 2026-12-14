@@ -952,3 +952,70 @@ footer p {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+
+/* ========================================
+   MOBILE DECK STRATEGIES FIX
+======================================== */
+
+@media (max-width: 600px) {
+
+    .deck-card {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        gap: 15px;
+    }
+
+    .deck-showcase {
+        width: 140px;
+        flex: none;
+    }
+
+    .deck-details {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .deck-header {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .deck-header h2,
+    .deck-description {
+        width: 100%;
+        overflow-wrap: break-word;
+        word-break: normal;
+    }
+
+    .deck-description {
+        line-height: 1.5;
+    }
+
+    .deck-ratings {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        width: 100%;
+    }
+
+    .deck-rating {
+        min-width: 0;
+        flex-wrap: wrap;
+    }
+
+    .rating-stars {
+        white-space: nowrap;
+    }
+
+    .deck-content {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .deck-list-columns {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+}
