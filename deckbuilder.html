@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smashcards | Deck Builder</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="homepage">
+
+    <nav id="navigation">
+        <div class="nav-logo">SMASHCARDS</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="collection.html">Collection</a>
+            <a href="deckbuilder.html" class="active">Deck Builder</a>
+			 <a href="news.html">News</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="page-heading">
+            <p class="eyebrow">CREATE YOUR STRATEGY</p>
+            <h1>DECK <span>BUILDER.</span></h1>
+            <p>Choose your cards. Build your deck. Prepare for battle.</p>
+        </section>
+		<div id="deckControls">
+			<button class="btn" id="saveButton">Save / Share Deck</button>
+			<button class="btn" id="loadButton">Load Deck</button>
+			
+		</div>
+        <div id="deckBox">
+            <h2>YOUR DECK</h2>
+
+            <div class="deckInfo">
+                <div id="cardCount"><h3>Cards: 0</h3></div>
+                <div id="smasherCount"><h3>Smasher CP: 0</h3></div>
+                <div id="assetCount"><h3>Asset CP: 0</h3></div>
+            </div>
+
+            <div id="deckContainer"></div>
+        </div>
+
+        <div id="cardContainer">
+            <div class="cardSection" id="smasherSection">
+                <div class="sectionHeader smasherHeader" id="smasherHeader">
+                    <h3>SMASHERS</h3>
+                    <p>Click to toggle</p>
+                </div>
+                <div class="cardGrid" id="smasherGrid"></div>
+            </div>
+
+            <div class="cardSection" id="assetSection">
+                <div class="sectionHeader assetHeader" id="assetHeader">
+                    <h3>ASSETS</h3>
+                    <p>Click to toggle</p>
+                </div>
+                <div class="cardGrid" id="assetGrid"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>SMASHCARDS © 2026</p>
+        <p>COLLECT. BUILD. SMASH.</p>
+    </footer>
+
+    <script src="cardData.js"></script>
+    <script src="js/shared.js"></script>
+    <script src="js/deckbuilder.js"></script>
+
+</body>
+</html>

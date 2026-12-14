@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smashcards | Collection</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="homepage">
+
+    <nav id="navigation">
+        <div class="nav-logo">SMASHCARDS</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="collection.html" class="active">Collection</a>
+            <a href="deckbuilder.html">Deck Builder</a>
+			 <a href="news.html">News</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="page-heading">
+            <p class="eyebrow">YOUR SMASHCARDS</p>
+            <h1>YOUR <span>COLLECTION.</span></h1>
+            <p>Explore your cards and discover new possibilities.</p>
+        </section>
+		<button class="btn" id="flipAll">Flip All</button>
+        <div id="cardContainer">
+            <div class="cardSection" id="smasherSection">
+                <div class="sectionHeader smasherHeader" id="smasherHeader">
+                    <h3>SMASHERS</h3>
+                    <p>Click to toggle</p>
+                </div>
+                <div class="cardGrid" id="smasherGrid"></div>
+            </div>
+
+            <div class="cardSection" id="assetSection">
+                <div class="sectionHeader assetHeader" id="assetHeader">
+                    <h3>ASSETS</h3>
+                    <p>Click to toggle</p>
+                </div>
+                <div class="cardGrid" id="assetGrid"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>SMASHCARDS © 2026</p>
+        <p>COLLECT. BUILD. SMASH.</p>
+    </footer>
+
+    <script src="cardData.js"></script>
+    <script src="js/shared.js"></script>
+    <script src="js/collection.js"></script>
+
+</body>
+</html>
