@@ -139,7 +139,7 @@ function frontImage(i) {
 
 function backImage(i) {
     return cardData[i].type === "smasher"
-        ? "<img src='images/back.png' alt='smasher'>"
+        ? "<img src='images/Back.png' alt='smasher'>"
         : "<img src='images/assetBack.png' alt='asset'>";
 }
 
