@@ -32,21 +32,46 @@ function addCardToDeck(cardNum) {
 }
 
 // Redraws the whole deck from the deck array so the screen and data can't drift apart
+
 function renderDeck() {
-	deckContainer.innerHTML = "";
-	deck.forEach(function (cardNum, position) {
-		let el = document.createElement("div");
-		el.classList.add("card", "deckCard");
-		el.innerHTML = frontImage(cardNum);
-		el.onclick = function () {
-			deck.splice(position, 1); // remove exactly the card that was clicked
-			renderDeck();
-		};
-		deckContainer.appendChild(el);
-	});
-	updateCardCount();
-	saveToBrowser();
+    // Sort the actual deck array
+    deck.sort(function (a, b) {
+        let cardA = cardData[a];
+        let cardB = cardData[b];
+
+        // Smashers before Assets
+        if (cardA.type !== cardB.type) {
+            return cardA.type === "smasher" ? -1 : 1;
+        }
+
+        // Highest card power first
+        if (cardA.power !== cardB.power) {
+            return cardB.power - cardA.power;
+        }
+
+        // Original cardData order
+        return a - b;
+    });
+
+    deckContainer.innerHTML = "";
+
+    deck.forEach(function (cardNum, position) {
+        let el = document.createElement("div");
+        el.classList.add("card", "deckCard");
+        el.innerHTML = frontImage(cardNum);
+
+        el.onclick = function () {
+            deck.splice(position, 1);
+            renderDeck();
+        };
+
+        deckContainer.appendChild(el);
+    });
+
+    updateCardCount();
+    saveToBrowser();
 }
+
 
 function updateCardCount() {
 	let smasherPower = 0;
