@@ -124,7 +124,7 @@ document.getElementById("assetHeader").onclick = function () {
 
 function frontImage(i) {
     let back = cardData[i].type === "smasher"
-        ? "images/back.png"
+        ? "images/Back.png"
         : "images/assetBack.png";
 
     return `
