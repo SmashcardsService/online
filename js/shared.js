@@ -123,7 +123,18 @@ document.getElementById("assetHeader").onclick = function () {
 // ========================================
 
 function frontImage(i) {
-    return "<img src='images/Card" + (i + 1) + ".png' alt='Card'>";
+    let back = cardData[i].type === "smasher"
+        ? "images/back.png"
+        : "images/assetBack.png";
+
+    return `
+        <img
+            src="${back}"
+            alt="${cardData[i].name}"
+            data-front="images/Card${i + 1}.png"
+            onload="if(this.dataset.front){let img=new Image();img.onload=()=>{this.src=this.dataset.front;this.dataset.front='';};img.src=this.dataset.front;}"
+        >
+    `;
 }
 
 function backImage(i) {
