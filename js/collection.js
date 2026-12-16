@@ -62,22 +62,27 @@ function openViewer(card, cardNum) {
 // ========================================
 
 function displayViewerCard() {
+    console.log("DISPLAY VIEWER CALLED");
+
     let cards = Array.from(viewerGrid.querySelectorAll(".card"));
+    console.log("Cards:", cards.length);
 
     if (cards.length === 0) return;
 
-    // Keep position within bounds
     viewerPosition = (viewerPosition + cards.length) % cards.length;
 
     let cardNum = Number(cards[viewerPosition].dataset.index);
+    console.log("Card number:", cardNum);
 
-    // Always display the front of the card
-    viewerCard.innerHTML = frontImage(cardNum);
+    let imageHTML = frontImage(cardNum);
+    console.log("Image HTML:", imageHTML);
+
+    viewerCard.innerHTML = imageHTML;
+    console.log("Viewer card contents:", viewerCard.innerHTML);
 
     viewerCounter.textContent =
         (viewerPosition + 1) + " / " + cards.length;
 }
-
 
 // ========================================
 // NAVIGATION
