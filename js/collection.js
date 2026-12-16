@@ -38,61 +38,38 @@ const viewerCounter = document.getElementById("viewerCounter");
 // ========================================
 
 function openViewer(card, cardNum) {
-    console.log("OPEN VIEWER CALLED");
-    console.log("Card:", card);
-    console.log("Card parent:", card.parentElement);
-
     viewerGrid = card.parentElement;
 
     let cards = Array.from(viewerGrid.querySelectorAll(".card"));
     viewerPosition = cards.indexOf(card);
 
-    console.log("Cards found:", cards.length);
-    console.log("Position:", viewerPosition);
-
     displayViewerCard();
     viewer.classList.add("active");
     document.body.classList.add("viewer-open");
-
-    console.log("Viewer activated:", viewer.classList.contains("active"));
 }
+
 
 // ========================================
 // DISPLAY CURRENT CARD
 // ========================================
 
 function displayViewerCard() {
-    console.log("DISPLAY VIEWER CALLED");
-
     let cards = Array.from(viewerGrid.querySelectorAll(".card"));
-    console.log("Cards:", cards.length);
 
     if (cards.length === 0) return;
 
+    // Keep position within bounds
     viewerPosition = (viewerPosition + cards.length) % cards.length;
 
     let cardNum = Number(cards[viewerPosition].dataset.index);
-    console.log("Card number:", cardNum);
 
-    let imageHTML = frontImage(cardNum);
-    console.log("Image HTML:", imageHTML);
-
-    viewerCard.innerHTML = imageHTML;
-	const img = viewerCard.querySelector("img");
-
-	img.onload = () => {
-		console.log("VIEWER IMAGE LOADED:", img.src);
-	};
-
-	img.onerror = () => {
-		console.error("VIEWER IMAGE FAILED:", img.src);
-	};
-	
-    console.log("Viewer card contents:", viewerCard.innerHTML);
+    // Always display the front of the card
+    viewerCard.innerHTML = frontImage(cardNum);
 
     viewerCounter.textContent =
         (viewerPosition + 1) + " / " + cards.length;
 }
+
 
 // ========================================
 // NAVIGATION
