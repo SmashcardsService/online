@@ -78,6 +78,16 @@ function displayViewerCard() {
     console.log("Image HTML:", imageHTML);
 
     viewerCard.innerHTML = imageHTML;
+	const img = viewerCard.querySelector("img");
+
+	img.onload = () => {
+		console.log("VIEWER IMAGE LOADED:", img.src);
+	};
+
+	img.onerror = () => {
+		console.error("VIEWER IMAGE FAILED:", img.src);
+	};
+	
     console.log("Viewer card contents:", viewerCard.innerHTML);
 
     viewerCounter.textContent =
