@@ -38,16 +38,24 @@ const viewerCounter = document.getElementById("viewerCounter");
 // ========================================
 
 function openViewer(card, cardNum) {
+    console.log("OPEN VIEWER CALLED");
+    console.log("Card:", card);
+    console.log("Card parent:", card.parentElement);
+
     viewerGrid = card.parentElement;
 
     let cards = Array.from(viewerGrid.querySelectorAll(".card"));
     viewerPosition = cards.indexOf(card);
 
+    console.log("Cards found:", cards.length);
+    console.log("Position:", viewerPosition);
+
     displayViewerCard();
     viewer.classList.add("active");
     document.body.classList.add("viewer-open");
-}
 
+    console.log("Viewer activated:", viewer.classList.contains("active"));
+}
 
 // ========================================
 // DISPLAY CURRENT CARD
