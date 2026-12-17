@@ -1019,3 +1019,163 @@ footer p {
         gap: 12px;
     }
 }
+
+
+/* ========================================
+   CARD VIEWER
+======================================== */
+
+#cardViewer {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(0, 0, 0, 0.92);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+#cardViewer.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+body.viewer-open {
+    overflow: hidden;
+}
+
+.viewer-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 90px;
+}
+
+.viewer-card {
+    height: 100%;
+    max-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.viewer-card img {
+    height: 100%;
+    max-height: 85vh;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    display: block;
+	border-radius: 12px;
+}
+
+/* Navigation arrows */
+
+.viewer-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 55px;
+    height: 65px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+
+    font-size: 28px;
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+.viewer-arrow:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.viewer-prev {
+    left: 20px;
+}
+
+.viewer-next {
+    right: 20px;
+}
+
+/* Close button */
+
+.viewer-close {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+
+    width: 45px;
+    height: 45px;
+
+    border: none;
+    background: transparent;
+    color: white;
+
+    font-size: 38px;
+    cursor: pointer;
+}
+
+/* Card counter */
+
+.viewer-counter {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    color: white;
+    font-size: 14px;
+    opacity: 0.75;
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 600px) {
+    .viewer-content {
+        padding: 65px 45px;
+    }
+
+    .viewer-card {
+        height: auto;
+        width: 100%;
+    }
+
+    .viewer-card img {
+        width: 100%;
+        height: auto;
+        max-height: 75vh;
+    }
+
+    .viewer-arrow {
+        width: 35px;
+        height: 50px;
+        font-size: 20px;
+    }
+
+    .viewer-prev {
+        left: 4px;
+    }
+
+    .viewer-next {
+        right: 4px;
+    }
+
+    .viewer-close {
+        top: 10px;
+        right: 10px;
+    }
+}
