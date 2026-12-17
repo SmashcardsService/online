@@ -310,7 +310,15 @@ const cardData = [
 
 
 //Promos
+    {type: "smasher", power: 1, name: "Magic Orb"},
+    {type: "smasher", power: 2, name: "Snowy Owl"},
+    {type: "smasher", power: 2, name: "Celestial Wisp"},
+    {type: "smasher", power: 2, name: "Snowflake"},
+    {type: "smasher", power: 1, name: "Cloud Puff"},
+    {type: "smasher", power: 2, name: "Leafling Fox"},
+    {type: "smasher", power: 5, name: "Spirit Dragon"},
     {type: "smasher", power: 3, name: "Christmas Tree"},
+    {type: "smasher", power: 2, name: "Slimy Snail"},
 ];
 
 console.log("Total cards:", cardData.length);
