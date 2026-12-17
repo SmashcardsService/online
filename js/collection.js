@@ -40,7 +40,7 @@ const viewerCounter = document.getElementById("viewerCounter");
 function openViewer(card, cardNum) {
     viewerGrid = card.parentElement;
 
-    let cards = Array.from(viewerGrid.querySelectorAll(".card"));
+    let cards = getDisplayedCards();
     viewerPosition = cards.indexOf(card);
 
     displayViewerCard();
@@ -53,8 +53,24 @@ function openViewer(card, cardNum) {
 // DISPLAY CURRENT CARD
 // ========================================
 
+// ========================================
+// GET DISPLAYED CARDS
+// ========================================
+
+function getDisplayedCards() {
+    return Array.from(viewerGrid.querySelectorAll(".card"))
+        .filter(card => {
+            return card.offsetParent !== null;
+        });
+}
+
+
+// ========================================
+// DISPLAY CURRENT CARD
+// ========================================
+
 function displayViewerCard() {
-    let cards = Array.from(viewerGrid.querySelectorAll(".card"));
+    let cards = getDisplayedCards();
 
     if (cards.length === 0) return;
 
