@@ -1179,3 +1179,83 @@ body.viewer-open {
         right: 10px;
     }
 }
+
+.collection-heading {
+    position: relative;
+    overflow: hidden;
+    padding: 80px 20px;
+}
+
+.collection-logos {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.collection-logos .logo {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    opacity: 0.8;
+}
+
+/* Left side */
+.logo-ef {
+    top: 10%;
+    left: 15%;
+    transform: rotate(-15deg);
+}
+
+.logo-cc {
+    top: 55%;
+    left: 8%;
+    transform: rotate(12deg);
+}
+
+.logo-ed {
+    bottom: 5%;
+    left: 27%;
+    transform: rotate(-8deg);
+}
+
+/* Right side */
+.logo-sz {
+    top: 10%;
+    right: 15%;
+    transform: rotate(15deg);
+}
+
+.logo-wc {
+    top: 55%;
+    right: 8%;
+    transform: rotate(-12deg);
+}
+
+.logo-mc {
+    bottom: 5%;
+    right: 27%;
+    transform: rotate(8deg);
+}
+
+/* Keep heading above the logos */
+.collection-heading > *:not(.collection-logos) {
+    position: relative;
+    z-index: 1;
+}
+
+@media (max-width: 700px) {
+    .collection-logos .logo {
+        width: 90px;
+        height: 90px;
+        opacity: 0.55;
+    }
+
+    .logo-ef { left: 5%; }
+    .logo-cc { left: 2%; }
+    .logo-ed { left: 12%; }
+
+    .logo-sz { right: 5%; }
+    .logo-wc { right: 2%; }
+    .logo-mc { right: 12%; }
+}
